@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "burp-companion": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["burp_companion/server.py"],
+      "env": {
+        "BURP_PROXY": "http://127.0.0.1:8080"
+      }
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.86",
+        "--proxy-server",
+        "http://127.0.0.1:8080",
+        "--ignore-https-errors"
+      ]
+    }
+  }
+}

@@ -1,0 +1,295 @@
+BURP SUITE – COMPLETE WEB APPLICATION & API SECURITY TESTING CHECKLIST
+=========================================================================
+
+Use only on applications and environments you own or have explicit permission to assess.
+This checklist is a testing guide, not a guarantee that every issue can be detected with Burp Suite.
+
+1. AUTHENTICATION TESTING
+------------------------
+[ ] Login functionality testing
+[ ] Weak password policy testing
+[ ] Brute-force protection testing
+[ ] Account lockout mechanism testing
+[ ] Username/email enumeration
+[ ] Default credentials testing
+[ ] Multi-factor authentication (MFA) bypass testing
+[ ] OTP brute-force protection testing
+[ ] OTP reuse and expiration testing
+[ ] Password reset functionality testing
+[ ] Password reset token predictability/reuse testing
+[ ] Authentication bypass testing
+[ ] Registration workflow testing
+[ ] Email/phone verification bypass testing
+[ ] Remember-me functionality testing
+[ ] OAuth/OIDC login configuration testing
+[ ] SAML authentication configuration testing
+
+2. AUTHORIZATION & ACCESS CONTROL
+---------------------------------
+[ ] Insecure Direct Object Reference (IDOR)
+[ ] Broken Object Level Authorization (BOLA)
+[ ] Broken Function Level Authorization (BFLA)
+[ ] Horizontal privilege escalation
+[ ] Vertical privilege escalation
+[ ] Role-based access control (RBAC) testing
+[ ] Admin panel access control testing
+[ ] Unauthorized API access
+[ ] Forced browsing to restricted resources
+[ ] Missing server-side access control
+[ ] Multi-tenant isolation testing
+[ ] Access control on read operations
+[ ] Access control on create/update/delete operations
+[ ] Direct access to other users' files or records
+[ ] Authorization checks on alternate HTTP methods
+
+3. INJECTION VULNERABILITIES
+----------------------------
+[ ] SQL Injection (SQLi)
+[ ] Error-based SQL Injection
+[ ] Union-based SQL Injection
+[ ] Boolean-based blind SQL Injection
+[ ] Time-based blind SQL Injection
+[ ] NoSQL Injection
+[ ] OS command injection
+[ ] LDAP Injection
+[ ] XPath Injection
+[ ] Server-Side Template Injection (SSTI)
+[ ] HTML Injection
+[ ] CRLF Injection
+[ ] HTTP Header Injection
+[ ] Expression Language Injection
+[ ] ORM/query injection
+[ ] Log injection
+
+4. CROSS-SITE SCRIPTING (XSS)
+-----------------------------
+[ ] Reflected XSS
+[ ] Stored XSS
+[ ] DOM-based XSS
+[ ] Blind XSS
+[ ] HTML-context XSS
+[ ] JavaScript-context XSS
+[ ] Attribute-context XSS
+[ ] URL-context XSS
+[ ] Output encoding validation
+[ ] Input sanitization validation
+[ ] Content Security Policy (CSP) review
+[ ] XSS filter/evasion resilience testing
+
+5. SESSION MANAGEMENT
+---------------------
+[ ] Session ID randomness and predictability
+[ ] Session fixation
+[ ] Session hijacking exposure
+[ ] Session expiration and timeout testing
+[ ] Logout invalidates server-side session
+[ ] Session token reuse after logout
+[ ] Cookie Secure flag validation
+[ ] Cookie HttpOnly flag validation
+[ ] Cookie SameSite attribute validation
+[ ] Session rotation after login/privilege change
+[ ] Concurrent session handling
+[ ] Session invalidation after password change
+[ ] Session invalidation after account disablement
+[ ] Sensitive data stored in cookies
+[ ] Tokens exposed in URLs, logs, or referrers
+
+6. BUSINESS LOGIC TESTING
+-------------------------
+[ ] Price manipulation
+[ ] Quantity manipulation
+[ ] Negative value handling
+[ ] Zero-value transaction handling
+[ ] Coupon/discount abuse
+[ ] Payment workflow bypass
+[ ] Order total calculation manipulation
+[ ] Workflow step bypass
+[ ] Race condition testing
+[ ] Duplicate transaction/order testing
+[ ] Rate/usage limit bypass
+[ ] Referral reward abuse
+[ ] Account verification workflow bypass
+[ ] Inventory/reservation logic abuse
+[ ] Refund/cancellation workflow abuse
+[ ] Client-side-only validation reliance
+[ ] Unintended state transitions
+[ ] Repeated action/idempotency testing
+
+7. FILE UPLOAD & DOWNLOAD
+-------------------------
+[ ] Unrestricted file upload
+[ ] File extension validation
+[ ] MIME type validation
+[ ] File signature/content validation
+[ ] Double extension handling
+[ ] File size restriction testing
+[ ] Filename/path handling
+[ ] Path traversal
+[ ] Arbitrary file download
+[ ] Insecure direct file access
+[ ] Authorization on uploaded files
+[ ] Public exposure of private files
+[ ] Malware scanning and safe file handling review
+[ ] Server-side execution risk review
+[ ] Archive extraction/path traversal review
+
+8. API SECURITY TESTING
+-----------------------
+[ ] API authentication testing
+[ ] API authorization testing
+[ ] BOLA (Broken Object Level Authorization)
+[ ] BFLA (Broken Function Level Authorization)
+[ ] Mass Assignment
+[ ] Excessive Data Exposure
+[ ] Rate limiting and throttling
+[ ] API key exposure and handling
+[ ] JWT signature validation
+[ ] JWT claims validation (issuer, audience, expiry)
+[ ] JWT algorithm/configuration review
+[ ] Refresh token rotation and revocation
+[ ] CORS configuration
+[ ] GraphQL introspection exposure
+[ ] GraphQL authorization testing
+[ ] GraphQL query depth/complexity limits
+[ ] HTTP method tampering
+[ ] API versioning and deprecated endpoint exposure
+[ ] Content-Type handling
+[ ] Input schema validation
+[ ] Pagination/filter/sort parameter authorization
+[ ] Error handling and sensitive data exposure
+[ ] Webhook authentication and signature validation
+
+9. SERVER & SECURITY CONFIGURATION
+----------------------------------
+[ ] Security headers review
+[ ] CORS misconfiguration
+[ ] Cache-Control misconfiguration
+[ ] HTTP Request Smuggling (where applicable)
+[ ] Host Header Injection
+[ ] Open Redirect
+[ ] TLS/HTTPS configuration review
+[ ] Information disclosure
+[ ] Verbose error messages
+[ ] Directory listing
+[ ] Debug endpoint exposure
+[ ] Unnecessary HTTP methods
+[ ] Server/banner version disclosure
+[ ] Sensitive files and backup exposure
+[ ] Clickjacking protection
+[ ] Referrer-Policy review
+[ ] HSTS configuration
+[ ] Content Security Policy review
+
+10. CSRF & SSRF
+---------------
+[ ] CSRF token presence and validation
+[ ] CSRF token unpredictability
+[ ] CSRF token tied to user/session
+[ ] CSRF protection on sensitive actions
+[ ] SameSite cookie behavior
+[ ] Origin/Referer validation
+[ ] SSRF
+[ ] Blind SSRF
+[ ] SSRF allowlist/denylist validation
+[ ] Internal resource access controls
+[ ] URL parser and redirect handling
+[ ] DNS/rebinding-related validation where in scope
+
+11. ADVANCED WEB TESTING
+-----------------------
+[ ] Web Cache Poisoning
+[ ] Web Cache Deception
+[ ] WebSocket authentication testing
+[ ] WebSocket authorization testing
+[ ] WebSocket origin validation
+[ ] WebSocket message input validation
+[ ] Race condition testing
+[ ] Prototype Pollution
+[ ] Insecure Deserialization
+[ ] DOM Clobbering
+[ ] OAuth redirect URI validation
+[ ] OAuth state and PKCE validation
+[ ] SAML signature and configuration review
+[ ] JWT implementation weaknesses
+[ ] HTTP/2 request handling issues
+[ ] Request/response splitting
+[ ] Subdomain/host trust assumptions (where in scope)
+
+12. CLIENT-SIDE SECURITY
+------------------------
+[ ] Sensitive data in page source
+[ ] Sensitive data in JavaScript bundles
+[ ] Exposed API keys/secrets in client code
+[ ] DOM-based vulnerabilities
+[ ] Client-side access control reliance
+[ ] Insecure postMessage origin validation
+[ ] Unsafe redirects
+[ ] Local storage/session storage sensitive data
+[ ] Browser cache exposure
+[ ] Third-party script and dependency review
+[ ] Source map exposure
+[ ] Clickjacking/UI redress review
+
+13. BURP SUITE WORKFLOW & TOOLS
+-------------------------------
+[ ] Configure browser proxy
+[ ] Install/configure Burp CA certificate for HTTPS testing
+[ ] Set target scope correctly
+[ ] Browse application and build site map
+[ ] Review Proxy HTTP history
+[ ] Identify parameters, cookies, headers, and endpoints
+[ ] Send selected requests to Repeater
+[ ] Manually modify requests and compare responses
+[ ] Use Intruder for authorized, rate-controlled fuzzing
+[ ] Use Decoder for encoding/decoding analysis
+[ ] Use Comparer to compare responses
+[ ] Review Scanner findings (Burp Suite Professional, if available)
+[ ] Validate findings manually
+[ ] Record request/response evidence
+[ ] Remove sensitive data from evidence before sharing
+[ ] Prepare remediation-focused report
+
+14. REPORTING & VALIDATION
+--------------------------
+[ ] Record affected URL/endpoint and HTTP method
+[ ] Record affected parameter/header/cookie
+[ ] Document preconditions and user role
+[ ] Provide reproducible steps
+[ ] Include sanitized request/response evidence
+[ ] Explain security impact and realistic attack scenario
+[ ] Assign severity based on impact and exploitability
+[ ] Provide remediation guidance
+[ ] Retest after fixes
+[ ] Record false positives and testing limitations
+
+SUGGESTED TESTING PRIORITY
+--------------------------
+Critical focus:
+- Authentication and authorization
+- IDOR/BOLA/BFLA
+- SQL/NoSQL/command injection
+- Privilege escalation
+- Business logic and payment workflow
+- API authorization and sensitive data exposure
+
+High focus:
+- XSS
+- SSRF
+- File upload
+- JWT/OAuth weaknesses
+- Race conditions
+- Session management
+
+Additional coverage:
+- CSRF
+- Security headers and configuration
+- Cache issues
+- WebSocket security
+- Client-side security
+
+NOTES
+-----
+1. Burp Suite Community and Professional have different capabilities. Automated vulnerability scanning is a Professional feature.
+2. Burp Suite is a platform for intercepting, modifying, replaying, and analyzing web traffic; some checks require manual reasoning or other tools.
+3. Test rate limits carefully. Avoid disruptive payloads or high-volume Intruder attacks against production systems.
+4. Obtain written authorization and define scope before testing.

@@ -1,0 +1,4 @@
+{
+  "_comment": "Copy to scope.json and list ONLY hosts you are authorized to test. The companion refuses any host not matched here. Supports fnmatch wildcards.",
+  "allowed_hosts": ["app.example.com", "*.example.com"]
+}
